@@ -6,7 +6,7 @@ A portfolio you fly through. My name stands in water at sunset, a parking kiosk 
 
 ## Update it
 
-There is no build step. Edit a file on GitHub, commit, and the page updates in a minute or two. Browsers can hold an old copy for about ten minutes. If you change `style.css` or anything in `js`, also raise every `?v=3` in `index.html` to the next number, so visitors get the new files together.
+There is no build step. Edit a file on GitHub, commit, and the page updates in a minute or two. Browsers can hold an old copy for about ten minutes. If you change `style.css` or anything in `js`, also raise every `?v=4` in `index.html` to the next number, so visitors get the new files together.
 
 | To change | Edit |
 | --- | --- |

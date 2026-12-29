@@ -8,6 +8,7 @@ import { film } from './kit.js'
 const VERT = 'varying vec2 v; void main(){ v = uv; gl_Position = vec4(position.xy, 0., 1.); }'
 const COMMON = `
 precision highp float; varying vec2 v;
+bool bad(vec3 c){ float s = c.r + c.g + c.b; return isnan(s) || isinf(s); } // a pixel the graphics card could not work out
 float ign(vec2 p){ return fract(52.9829189 * fract(dot(p, vec2(.06711056, .00583715)))); }
 float viewZ(float d, vec2 nf){ return nf.x * nf.y / (nf.y - d * (nf.y - nf.x)); }`
 
@@ -55,14 +56,14 @@ export function createPost(r, noise) {
   // Depth of field. Everything inside the scene's focus range stays untouched; blur starts only outside it.
   const COC = `uniform vec2 nf; uniform vec4 lens; float coc(float d){ float z = viewZ(d, nf), k = z > lens.x + lens.w ? (z - lens.x - lens.w) / z : z < lens.x - lens.z ? (z - lens.x + lens.z) / z : 0.; return clamp(k * lens.y, -1., 1.); }`
   const small = mat(`uniform sampler2D map, depth; uniform vec2 px; ${COC}
-    void main(){ vec3 c = vec3(0.); float n = 0., a = 0.; for (int i = 0; i < 4; i++) { vec2 u = v + (vec2(float(i & 1), float(i >> 1)) - .5) * .5 * px; float k = coc(texture2D(depth, u).r); vec3 s = min(texture2D(map, u).rgb, vec3(12.)); float w = (abs(k) + .02) / (1. + max(s.r, max(s.g, s.b)) * .25); c += s * w; n += w; if (abs(k) > abs(a)) a = k; } gl_FragColor = vec4(c / n, a); }`, { map: main.texture, depth: main.depthTexture, nf: V2(), px: V2(), lens: new T.Vector4() })
+    void main(){ vec3 c = vec3(0.); float n = 0., a = 0.; for (int i = 0; i < 4; i++) { vec2 u = v + (vec2(float(i & 1), float(i >> 1)) - .5) * .5 * px; float k = coc(texture2D(depth, u).r); vec3 s = texture2D(map, u).rgb; if (bad(s)) continue; s = clamp(s, 0., 12.); float w = (abs(k) + .02) / (1. + max(s.r, max(s.g, s.b)) * .25); c += s * w; n += w; if (abs(k) > abs(a)) a = k; } gl_FragColor = vec4(c / max(n, .0001), a); }`, { map: main.texture, depth: main.depthTexture, nf: V2(), px: V2(), lens: new T.Vector4() })
   const bokeh = mat(`uniform sampler2D map; uniform vec2 px; uniform float size;
     void main(){ vec4 c = texture2D(map, v); float own = abs(c.a), n = .6, near = 0., a = 0.; vec3 sum = c.rgb * n;
       for (int i = 1; i < TAPS; i++) { float q = sqrt(float(i) / float(TAPS)); a += 2.39996; vec4 s = texture2D(map, v + vec2(cos(a), sin(a)) * q * size * px); float b = s.a < 0. ? -s.a : min(s.a, own * 1.5), w = smoothstep(q - .16, q + .08, b); sum += s.rgb * w; n += w; if (s.a < 0.) near += w; }
       gl_FragColor = vec4(sum / n, clamp(near / float(TAPS) * 2.2, 0., 1.)); }`, { map: half.texture, px: V2(), size: 12 }, { TAPS: 32 })
   const fill = mat(`uniform sampler2D map, guide; uniform vec2 px; void main(){ vec4 sum = vec4(0.); float n = 0., near = 0.; for (int x = -2; x < 3; x++) for (int y = -2; y < 3; y++) { vec2 o = vec2(float(x), float(y)), u = v + o * px; vec4 s = texture2D(map, u); float g = exp(-dot(o, o) * .28), w = g * (abs(texture2D(guide, u).a) + s.a + .01); sum.rgb += s.rgb * w; n += w; near += s.a * g; sum.a += g; } gl_FragColor = vec4(sum.rgb / n, near / sum.a); }`, { map: dof0.texture, guide: half.texture, px: V2() })
   const join = mat(`uniform sampler2D map, soft, beams, depth; ${COC}
-    void main(){ vec4 c = texture2D(map, v), s = texture2D(soft, v); float k = abs(coc(texture2D(depth, v).r)); c.rgb = mix(c.rgb, s.rgb, max(smoothstep(.04, .22, k), s.a)); gl_FragColor = vec4(c.rgb + texture2D(beams, v).rgb * clamp(c.a, 0., 1.), clamp(c.a, 0., 1.)); }`, { map: main.texture, soft: dof.texture, beams: vol.texture, depth: main.depthTexture, nf: V2(), lens: new T.Vector4() })
+    void main(){ vec4 c = texture2D(map, v), s = texture2D(soft, v); float k = abs(coc(texture2D(depth, v).r)); if (bad(c.rgb)) c = vec4(s.rgb, 1.); c.rgb = mix(c.rgb, s.rgb, max(smoothstep(.04, .22, k), s.a)); gl_FragColor = vec4(c.rgb + texture2D(beams, v).rgb * clamp(c.a, 0., 1.), clamp(c.a, 0., 1.)); }`, { map: main.texture, soft: dof.texture, beams: vol.texture, depth: main.depthTexture, nf: V2(), lens: new T.Vector4() })
 
   const down = mat(`uniform sampler2D map; uniform vec2 px; uniform float cut;
     vec3 g(vec2 o){ return texture2D(map, v + o * px).rgb; }
