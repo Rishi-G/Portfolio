@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Rishi Gautam, product design lead</title>
+<meta name="description" content="Rishi Gautam designs products and builds their front ends: parking platforms, device screens, working MVPs, games and AR. A portfolio you scroll through in 3D.">
+<meta property="og:title" content="Rishi Gautam, product design lead">
+<meta property="og:description" content="Parking platforms, device screens, working MVPs, games and AR.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://rishi-g.github.io/Portfolio/">
+<meta property="og:image" content="https://rishi-g.github.io/Portfolio/assets/img/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#d5d6d4">
+<link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/anybody-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script>document.documentElement.classList.add(matchMedia('(prefers-reduced-motion: reduce)').matches ? 'calm' : 'live')</script>
+</head>
+<body>
+<a class="skip" href="#career">Skip to career</a>
+<header class="bar">
+  <a class="me" href="#top"><img src="assets/mark.svg" alt="" width="30" height="34"><span>Rishi Gautam</span></a>
+  <nav aria-label="Sections"><a href="#parking">Work</a><a href="#career">Career</a><a href="#contact">Contact</a></nav>
+</header>
+<canvas id="stage" aria-hidden="true"></canvas>
+
+<main id="top">
+  <section class="act hero" data-act="hero">
+    <div class="pin">
+      <h1 class="name"><span>Rishi</span> <span>Gautam</span></h1>
+      <img class="still" src="assets/img/still-mark.webp" alt="" width="900" height="900">
+      <div class="intro"><p>Product design lead in Noida. I design the product, then build its front end.</p>
+      <p class="hint">Scroll to take it apart</p></div>
+    </div>
+  </section>
+
+  <section class="act" id="parking" data-act="kiosk">
+    <div class="pin">
+      <img class="still" src="assets/img/still-kiosk.webp" alt="A parking kiosk pulled apart into its body, controller, card reader, screen and cover" width="1100" height="900">
+      <svg class="lead" aria-hidden="true"><line/><circle r="7"/></svg>
+      <div class="step" data-at="0,.2"><h2>Eight years inside the parking gate</h2><p>Icon Parking Systems in New York, then ParkEngage. I designed what the driver touches and what the operator runs it with.</p></div>
+      <div class="step" data-at="1,.36" data-part="screen"><h3>The screen</h3><p>Kiosk and valet screens that a driver can use with the engine running and a queue behind.</p></div>
+      <div class="step" data-at="2,.5" data-part="reader"><h3>The payment</h3><p>Custom interfaces for handheld and fixed card terminals, each with its own size and its own limits.</p></div>
+      <div class="step" data-at="3,.64" data-part="eye"><h3>The way in</h3><p>Touchless entry: the gate knows the car, so nobody leans out of a window for a ticket.</p></div>
+      <div class="step" data-at="4,.8" data-part="board"><h3>The system behind it</h3><p>Admin portal, mobile apps, POS and devices drawing on one design system.</p></div>
+      <div class="step" data-at="5,1"><h3>Together again</h3><p>At Icon, revenue grew 25% after the product was redesigned.</p><p class="fine">This kiosk is an original model made for this page. It is not a client product.</p></div>
+    </div>
+  </section>
+
+  <section class="act" id="method" data-act="layers">
+    <div class="pin">
+      <img class="still" src="assets/img/still-layers.webp" alt="One app screen separated into four layers: flow, wireframe, components and finished screen" width="1100" height="900">
+      <div class="step" data-at="0,.24"><h2>One screen is four pieces of work</h2><p>I do all four, so nothing gets lost between them.</p></div>
+      <div class="step" data-at="1,.42"><h3>Flow</h3><p>Who is standing here, what do they need, and what can go wrong?</p></div>
+      <div class="step" data-at="2,.58"><h3>Wireframe</h3><p>The right things in the right order, tested before anyone picks a colour.</p></div>
+      <div class="step" data-at="3,.74"><h3>System</h3><p>Tokens and components, so the next fifty screens agree with this one.</p></div>
+      <div class="step" data-at="4,1"><h3>Shipped screen</h3><p>Figma to React and Tailwind. The person who drew it also writes it.</p></div>
+    </div>
+  </section>
+
+  <section class="act dark" id="products" data-act="ring">
+    <div class="pin" id="mvps"><div class="step" data-at="0,.12"><h2>Six products you can open right now</h2><p>Six industries. Each one is a working app with sample data, not a picture of one.</p></div></div>
+  </section>
+
+  <section class="act dark" id="worlds" data-act="cube">
+    <div class="pin" id="cubes"><div class="step" data-at="0,.36"><h2>Then I build worlds for fun</h2><p>Games, AR and a cube solver. <span class="hint">Keep scrolling, this one solves itself.</span></p></div></div>
+  </section>
+
+  <section class="sheet" id="career">
+    <h2>Sixteen years, from Flash to React&nbsp;19</h2>
+    <ol id="roles"></ol>
+    <div class="kit">
+      <div><h3>Design</h3><p>Figma, Sketch, Adobe XD, Illustrator, Photoshop, After Effects</p></div>
+      <div><h3>Front end</h3><p>React, Angular, Tailwind CSS, DaisyUI, SCSS, JavaScript, Node.js</p></div>
+      <div><h3>Research</h3><p>Usability tests, A/B tests, Hotjar, UXCam, Google Analytics</p></div>
+      <div><h3>Film</h3><p>Final Cut Pro, Logic Pro, motion graphics, video editing</p></div>
+    </div>
+    <p class="edu">BA Fine Arts, CSJM University, Kanpur. Master Diploma in 2D and 3D Animation and VFX, Animation Academy, Kanpur.</p>
+  </section>
+
+  <section class="sheet night" id="archive">
+    <div class="petal">
+      <svg viewBox="-1.76 -2.03 3.52 4.06" role="img" aria-label="An orange gerbera, photographed by Rishi, seen through the triangles of his mark"><defs><clipPath id="tri"></clipPath></defs><image href="assets/img/gerbera.webp" x="-3.05" y="-2.04" width="6.12" height="4.08" preserveAspectRatio="xMidYMid slice" clip-path="url(#tri)"/></svg>
+      <div><h2>Earlier work</h2><p>Apps, sites, films and photographs from before the parking years and alongside them.</p></div>
+    </div>
+    <div id="old"></div>
+  </section>
+
+  <section class="act end" id="contact" data-act="end">
+    <div class="pin">
+      <img class="still" src="assets/img/still-mark.webp" alt="" width="900" height="900" loading="lazy">
+      <div class="step" data-at="0,1"><h2>Let's put something together</h2>
+        <p>Open to remote roles anywhere, on site around Noida and Delhi, and freelance work.</p>
+        <p><a class="mail" href="mailto:rishi.g1987@gmail.com">rishi.g1987@gmail.com</a></p>
+        <p class="links"><a href="https://www.linkedin.com/in/rishig-uiexpert/">LinkedIn</a><a href="https://github.com/Rishi-G">GitHub</a><a href="https://www.youtube.com/user/rgplayboy2/videos">YouTube</a></p></div>
+    </div>
+  </section>
+</main>
+<script src="vendor/gsap.min.js"></script>
+<script src="vendor/ScrollTrigger.min.js"></script>
+<script src="vendor/SplitText.min.js"></script>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
