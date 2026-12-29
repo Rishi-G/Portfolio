@@ -16,7 +16,7 @@ export const mvps = [
     line: 'Approve, limit and stop the AI agents a company runs, with the spend in view.' },
 ]
 
-// Six worlds, six sides of the cube. Order: front, right, back, left, top, bottom.
+// Six worlds: six sides of the cube, then six doors. `img` names the still in assets/img and the recording in assets/clips.
 export const worlds = [
   { name: 'Robucraft', field: 'Browser game', img: 'robucraft', url: 'https://rishi-g.github.io/Robucraft/', go: 'Play Robucraft',
     line: 'A toy-box universe with racing, platform worlds, a story quest and an AI builder that makes what you type.' },
@@ -49,43 +49,50 @@ export const roles = [
     did: 'Interactive work in Flash and Maya, and a film on fifty years of the institute, shown when the President of India visited.' },
 ]
 
-// Earlier work. Names and links only, no client artwork.
-const old = 'https://rishig.myportfolio.com/'
-export const archive = [
-  { group: 'Apps and interfaces', items: [
-    ['Valet parking kiosk app', '2020', old + 'valet-parking-kiosk-app-for-icon-parking'],
-    ['Valet parking app', '2018', old + 'valet-parking-app'],
-    ['Parking coupon app', '2018', old + 'mobile-app-design-for-parking-coupon-generation'],
-    ['SpaceBox, storage booking', '2018', old + 'spacebox'],
-    ['CardXchanger, digital business cards', '2018', old + 'cardxchanger'],
-    ['News app', '2018', old + 'news-app'],
-    ['Dictionary and mirror apps', '2018', old + 'app-interface-design'],
-    ['ImageFlair', '2018', old + 'imageflair'],
-  ] },
-  { group: 'Web and print', items: [
-    ['Traveloore', '2018', old + 'traveloore'],
-    ['Chotu Khana La', '2018', old + 'chotu-khana-la'],
-    ['Elite Weddings', '2018', old + 'elite-weddings'],
-    ['Astha City', '2018', old + 'astha-city'],
-    ['TiE Delhi-NCR', '2018', old + 'tie-delhi-ncr'],
-    ['Beaver News', '2018', old + 'beaver-news'],
-    ['Techsaga', '2018', old + 'techsaga'],
-    ['Brochure design', '2018', old + 'brochure-design'],
-  ] },
-  { group: 'Film and motion', items: [
-    ['CallerPay, product tour', '2018', 'https://www.youtube.com/watch?v=7ek-RuUcZFs'],
-    ['CallerPay, how it works', '2018', 'https://www.youtube.com/watch?v=tf9gq_if8cM'],
-    ['Stock ROI', '2018', 'https://www.youtube.com/watch?v=5GZQLeiVwc4'],
-    ['Share Bhaiya', '2018', 'https://www.youtube.com/watch?v=sdxUbMJJZTY'],
-  ] },
-  { group: 'Photography', items: [
-    ['Flowers', '2018', old + 'photography'],
-    ['Portraits', '2018', old + 'photography-shots'],
-    ['Child photography', '2019', old + 'child-photography'],
-  ] },
-  { group: 'Code', items: [
-    ['Liquid glass UI library', '2025', 'https://github.com/Rishi-G/Liquid-Glass-Framework-'],
-    ['Six product MVPs, source', '2026', 'https://github.com/Rishi-G/Product-mvp'],
-    ['AR and VR samples, source', '2026', 'https://github.com/Rishi-G/ar-vr-samples'],
-  ] },
+// Songs from the YouTube channel. `id` is the part of the video address after v=, and names the cover in assets/songs.
+export const songs = [
+  { id: 'hn9DSp3eXAs', name: 'Bus Mohabbat Tujhse Ki', kind: 'Ghazal' },
+  { id: 't_F-eDueui8', name: 'Shiv Ki Ratri Aayi Hai', kind: 'Bhajan' },
+  { id: 'o6dvrqapwiA', name: 'Tu Agar Meri', kind: 'Music video, with Arpit Sagar' },
+  { id: 'nk7f3WN59LE', name: 'Chidanandarupah', kind: 'Mantra' },
+  { id: 'TG6p7C11Wv0', name: 'Meri Jaana', kind: 'Love song' },
+  { id: 'wBYZ4c-0npc', name: 'Hey Shiv Shambhu', kind: 'DJ mix' },
+  { id: 'TNB4SC3F8jI', name: 'Aawaj', kind: 'Sufi love song' },
+  { id: 'cfxr1MdElSA', name: 'Mere Naath', kind: 'Deep bass mix' },
+  { id: 'h0oSSIrmFPg', name: 'Subah Subah', kind: 'Piano melody' },
+  { id: '26JAy7hdiQ8', name: 'Mahadev, Mere Mahadev', kind: 'Morning bhajan' },
+  { id: 'roRw39-kOAk', name: 'Juda Hoke Bhi', kind: 'Sad song' },
+  { id: '8dNOC6qEZB8', name: 'Man Bole O Shambhu', kind: 'Shivratri mix' },
+]
+
+// Earlier work, shown as pictures. Files are in assets/early. Add `film` to link one to its video.
+export const early = [
+  { img: 'chotu', name: 'Chotu Khana La', kind: 'Food search site' },
+  { img: 'flower', name: 'Gerbera', kind: 'Photograph' },
+  { img: 'news', name: 'News app', kind: 'App screens' },
+  { img: 'callerpay', name: 'CallerPay', kind: 'Logo animation and product films', film: '7ek-RuUcZFs' },
+  { img: 'cardxchanger', name: 'CardXchanger', kind: 'App and landing page' },
+  { img: 'traveloore', name: 'Traveloore', kind: 'Travel network' },
+  { img: 'spacebox', name: 'SpaceBox', kind: 'Storage booking app' },
+  { img: 'portraits', name: 'Portraits', kind: 'Photography' },
+  { img: 'sroi', name: 'Stock ROI', kind: 'Product film', film: '5GZQLeiVwc4' },
+  { img: 'elite', name: 'Elite Weddings', kind: 'Event site' },
+  { img: 'beaver', name: 'Beaver News', kind: 'Mascot and identity' },
+  { img: 'dictionary', name: 'Dictionary and mirror', kind: 'App interfaces' },
+  { img: 'astha', name: 'Astha City', kind: 'Township campaign' },
+  { img: 'share', name: 'Share Bhaiya', kind: 'Promo film', film: 'sdxUbMJJZTY' },
+  { img: 'tie', name: 'Sports conference', kind: 'Event design' },
+  { img: 'techsaga', name: 'TechSaga', kind: 'Company site' },
+  { img: 'iframe', name: 'Image Flair', kind: 'Logo animation and films' },
+  { img: 'brochure', name: 'College brochure', kind: 'Print' },
+]
+
+// Profiles in the last scene. Leave an address empty to hide it.
+export const profiles = [
+  ['LinkedIn', 'https://www.linkedin.com/in/rishig-uiexpert/'],
+  ['GitHub', 'https://github.com/Rishi-G'],
+  ['YouTube', 'https://www.youtube.com/@hrishiiofficial'],
+  ['Facebook', 'https://www.facebook.com/RishiGDesign'],
+  ['Spotify', 'https://open.spotify.com/artist/4HShGCBiSujD71vvBd944c'],
+  ['Naukri', ''],
 ]

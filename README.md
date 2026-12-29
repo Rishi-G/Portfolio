@@ -1,6 +1,6 @@
 # Rishi Gautam, portfolio
 
-A scroll-driven 3D portfolio. My mark breaks into its 24 pieces, a parking kiosk comes apart to show what I design, one screen splits into its four layers, six products turn on a wheel, and a cube solves itself into six worlds.
+A portfolio you fly through. My name stands in water at sunset, a parking kiosk comes apart on a rainy street, one screen splits into four sheets, six products turn on a wheel, a cube solves itself, six doors open on recordings of my games, and a ring of song covers plays at the end.
 
 **Live:** https://rishi-g.github.io/Portfolio/
 
@@ -10,14 +10,33 @@ There is no build step. Edit a file on GitHub, commit, and the page updates in a
 
 | To change | Edit |
 | --- | --- |
-| Products, games, career, old work and every link | `content.js` |
-| Headings, kiosk text, email, social links | `index.html` |
-| Colours and type | `style.css` |
-| Pictures on the wheel and the cube | `assets/img/` (`.webp`, 1280 x 800 for products, square for cube sides) |
-| The 3D models and their movement | `js/stage.js` |
-| The screens drawn on the kiosk and layers | `js/draw.js` |
+| Products, games, songs, career, earlier work, profile links | `content.js` |
+| Headings, kiosk text, email | `index.html` |
+| Colours and type of the page | `style.css` |
+| Product and game stills | `assets/img/` |
+| Game recordings (short, silent, 576 x 480) | `assets/clips/` |
+| Song covers, named by video id | `assets/songs/` |
+| Earlier work pictures | `assets/early/` |
+| A 3D scene | `js/sets/` |
 
-Keep six products and six worlds: the wheel has six cards and a cube has six sides. The other lists can be any length.
+Keep six products and six worlds: the wheel has six cards and the cube has six sides. The other lists can be any length. To add a Naukri link, fill in the empty address at the end of `content.js`.
+
+## How the picture is made
+
+| Effect | Where |
+| --- | --- |
+| Procedural geometry and instancing: street, letters, trees, towers, bars | `js/sets/`, `js/kit.js` |
+| PBR textures: asphalt, paint, steel, rust, brick, concrete, paper | `assets/tex/`, `pbr()` in `js/kit.js` |
+| Alpha-cut leaves and perforated metal | `foliage()` in `js/kit.js` |
+| Atmospheric scattering and volumetric clouds | `js/sets/shore.js` |
+| Planar reflections on water and wet floors | `reflect()` in `js/post.js` |
+| Volumetric light, cut by real shadows | `volume` in `js/post.js` |
+| GPU particles: rain, snow, embers, sparks, dust | `particles()` in `js/kit.js` |
+| Depth of field, bloom, motion blur, colour grading | `js/post.js` |
+
+Each scene has a `style` line near its top with its light, haze, focus and grading numbers.
+
+The page picks a quality level for the device and lowers it by itself if frames come slowly. Add `?q=0` to `?q=3` to the address to force a level. Visitors who ask for less motion, or have no WebGL, get a still version of the same content.
 
 ## Run it on a computer
 
@@ -25,14 +44,10 @@ Keep six products and six worlds: the wheel has six cards and a cube has six sid
 python3 -m http.server 8000
 ```
 
-Then open `http://localhost:8000`.
-
 ## Client work
 
-Client names appear as text only. No client logo, screenshot or artwork is in this repository. The kiosk and its screens are original models made for this page.
-
-Visitors who ask their device for less motion, or whose browser has no WebGL, get a still version of the same content.
+Icon Parking Systems and ParkEngage appear as text only. The kiosk, car and street are original models made for this page.
 
 ## Made with
 
-[three.js](https://threejs.org) (MIT), [GSAP](https://gsap.com) with ScrollTrigger and SplitText (GSAP standard licence, free to use), and the Anybody and Hanken Grotesk typefaces (SIL Open Font License). Photograph by Rishi Gautam.
+[three.js](https://threejs.org) (MIT), [GSAP](https://gsap.com) with ScrollTrigger and SplitText (GSAP standard licence, free to use), and the Anybody and Hanken Grotesk typefaces (SIL Open Font License).
