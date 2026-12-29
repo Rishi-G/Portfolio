@@ -25,11 +25,17 @@ export const kioskScreen = () => make(768, 1000, (g, w, h) => {
   say(g, 'Tap a card, phone or watch', w / 2, 938, 38, '#a9adb3', 500, 'center')
 })
 
+// Words for the raised buttons
+export const label = (t, c, w, h) => make(Math.round(w * 300), Math.round(h * 300), (g, W, H) => say(g, t, W / 2, H / 2 + 16, 46, c, 700, 'center'))
+
+// The receipt that comes out of the kiosk
+export const slip = () => make(368, 352, (g, w, h) => { g.fillStyle = '#fff'; g.fillRect(0, 0, w, h); say(g, 'Bay B12', 30, 70, 46, INK, 700); say(g, '2 h 10 min', 30, 132, 34); say(g, 'Paid', 30, 232, 38, INK, 700); say(g, '$18.00', w - 30, 232, 46, INK, 700, 'right'); for (let x = 30, i = 0; x < w - 30; i++) { const b = 3 + (i * 7 % 5) * 2; g.fillStyle = INK; g.fillRect(x, 268, b, 58); x += b + 5 + (i * 5 % 3) * 2 } })
+
 // Four stages of the same screen
 export const layer = n => make(1200, 840, (g, w, h) => {
   if (n === 0) {
     g.fillStyle = PAPER; g.fillRect(0, 0, w, h)
-    g.fillStyle = '#d8d5cb'; for (let x = 30; x < w; x += 40) for (let y = 30; y < h; y += 40) { g.beginPath(); g.arc(x, y, 2.4, 0, 7); g.fill() }
+    g.fillStyle = '#cfcbbf'; for (let x = 30; x < w; x += 40) for (let y = 30; y < h; y += 40) { g.beginPath(); g.arc(x, y, 2.4, 0, 7); g.fill() }
     const node = (x, y, t, f, c = INK) => { box(g, x - 130, y - 52, 260, 104, 26, f, INK, 5); say(g, t, x, y + 12, 36, c, 700, 'center') }
     const go = pts => { g.strokeStyle = INK; g.lineWidth = 6; g.lineJoin = 'round'; g.beginPath(); pts.forEach((p, i) => i ? g.lineTo(...p) : g.moveTo(...p)); g.stroke(); const [a, b] = pts.slice(-2), t = Math.atan2(b[1] - a[1], b[0] - a[0]); g.save(); g.translate(...b); g.rotate(t); g.fillStyle = INK; g.beginPath(); g.moveTo(4, 0); g.lineTo(-24, -14); g.lineTo(-24, 14); g.fill(); g.restore() }
     node(210, 200, 'Car stops', '#fff'); node(600, 200, 'Plate read?', YEL); node(990, 200, 'Show price', '#fff'); node(600, 460, 'Ask for plate', '#fff'); node(990, 460, 'Paid?', YEL); node(990, 710, 'Gate opens', RED, '#fff'); node(210, 460, 'Call a person', '#fff')
@@ -38,7 +44,7 @@ export const layer = n => make(1200, 840, (g, w, h) => {
     return
   }
   if (n === 1) {
-    g.fillStyle = '#fbfbf9'; g.fillRect(0, 0, w, h); const L = '#8e918f', F = '#e4e5e2'
+    g.fillStyle = '#fbfbf9'; g.fillRect(0, 0, w, h); const L = '#4d504e', F = '#c9cbc7'
     box(g, 48, 48, 300, 44, 8, F); box(g, 1010, 48, 142, 44, 8, F)
     box(g, 48, 132, 660, 660, 20, null, L, 4); for (let i = 1; i < 4; i++) { g.beginPath(); g.moveTo(48 + i * 165, 172); g.lineTo(48 + i * 165, 752); g.stroke() }
     ;[130, 296, 460, 625].forEach((x, i) => { box(g, x - 58, 250, 116, 230, 30, i === 2 ? F : null, L, 4); if (i !== 1) box(g, x - 58, 530, 116, 200, 30, null, L, 4) })

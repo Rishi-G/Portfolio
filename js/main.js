@@ -44,11 +44,11 @@ function start(stage, { clamp, span, ease }) {
     for (const [k, a] of Object.entries(acts)) {
       a.enter = k === 'hero' ? 1 : clamp((s - a.top + H) / H); a.leave = clamp((s - (a.top + a.h - H)) / H); a.p = clamp((s - a.top) / Math.max(1, a.h - H)); const was = a.on; a.on = a.enter > 0 && a.leave < 1; on ||= a.on; if (!a.on) { if (was) a.steps.forEach(o => o.el.classList.remove('live')); continue }
       if (a.enter > .5) cur = a
-      a.steps.forEach((o, i) => { const d = Math.min(.03, (o.b - o.a) * .2), one = i === 0, end = i === a.steps.length - 1, inn = one ? span(a.enter, .62, .95) : span(a.p, o.a, o.a + d), out = end ? span(a.leave, 0, .4) : span(a.p, o.b - d, o.b), v = ease(inn) * (1 - ease(out)); o.el.style.opacity = v.toFixed(3); o.el.style.setProperty('--y', ((1 - inn) * 30 - out * 40).toFixed(1) + 'px'); o.el.classList.toggle('live', v > .35) })
+      a.steps.forEach((o, i) => { const d = Math.min(.012, (o.b - o.a) * .12), cut = k === 'worlds' ? (o.b - o.a) * .22 : 0, one = i === 0, end = i === a.steps.length - 1, inn = one ? span(a.enter, .60, .76) : span(a.p, o.a, o.a + d), out = end ? span(a.leave, 0, .4) : span(a.p, o.b - d - cut, o.b - cut), v = ease(inn) * (1 - ease(out)); o.el.style.opacity = v.toFixed(3); o.el.style.setProperty('--y', ((1 - inn) * 30 - out * 40).toFixed(1) + 'px'); o.el.classList.toggle('live', v > .35) })
       if (a.pane) { const u = $('.step.live .go', a.el)?.href; if (u) a.pane.href = u; else a.pane.removeAttribute('href') }
     }
     if (acts.hero.on) { const v = 1 - span(acts.hero.p, .08, .3); intro.style.opacity = v; intro.style.visibility = v ? '' : 'hidden' }
-    const sh = sheets.find(q => { const b = q.getBoundingClientRect(); return b.top < 40 && b.bottom > 40 }), dark = sh ? sh.dataset.tone === 'dark' : cur?.dark ?? true, nt = dark ? 'dark' : 'light'; if (nt !== tone) document.body.dataset.tone = tone = nt
+    const sh = sheets.find(q => { const b = q.getBoundingClientRect(); return b.top < 40 && b.bottom > 40 }), dark = sh ? sh.dataset.tone === 'dark' : cur?.dark ?? true, nt = dark ? 'dark' : 'light'; if (nt !== tone) document.body.dataset.tone = tone = nt; bar.classList.toggle('solid', !!sh)
     const g = Math.round(clamp(y / (document.body.scrollHeight - innerHeight)) * 24); gauge.forEach((p, i) => p.classList.toggle('on', i < g)); if (Math.abs(y - (tick.y ?? 0)) > 6) { bar.classList.toggle('up', y > tick.y && y > H * .5); tick.y = y }
     canvas.style.visibility = on ? '' : 'hidden'; if (!on || document.hidden) return
     let pt; try { pt = stage.frame(acts, t, dt, mouse, rush); fails = 0 } catch (e) { if (++fails > 3) { gsap.ticker.remove(tick); console.warn(e); calm() } throw e }

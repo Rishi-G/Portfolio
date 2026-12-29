@@ -7,6 +7,19 @@ export const clamp = (v, a = 0, b = 1) => min(b, max(a, v)), span = (v, a, b) =>
 export const back = t => { const c = 1.9; return 1 + (c + 1) * (t - 1) ** 3 + c * (t - 1) ** 2 } // overshoots, then settles
 export const seeded = s => () => (s = (s * 16807) % 2147483647) / 2147483647
 export const time = { value: 0 }
+// Filled in by the film stage: scene depth, camera range, focus (distance, strength, range in front, range behind) and sizes
+export const film = { depth: { value: null }, nf: { value: new T.Vector2(.25, 120) }, lens: { value: new T.Vector4(11, 2, 1.5, 1.5) }, res: { value: new T.Vector2(1, 1) }, out: { value: new T.Vector2(1, 1) } }
+const FOCUS = 'uniform vec2 nf; uniform vec4 lens; float viewZ(float d){ return nf.x * nf.y / (nf.y - d * (nf.y - nf.x)); } float coc(float z){ float k = z > lens.x + lens.w ? (z - lens.x - lens.w) / z : z < lens.x - lens.z ? (z - lens.x + lens.z) / z : 0.; return min(1., abs(k) * lens.y); }'
+
+// A lit screen that keeps the picture's true colours. It is drawn twice: in the scene, and again at the display's own resolution.
+// `pic` is the body of a shader function that returns the colour at v; alpha 0 tells the film stage to leave it ungraded.
+export function screen(w, h, q, uniforms, pic) {
+  const vertexShader = 'varying vec2 v; varying float z; void main(){ v = uv; vec4 m = modelViewMatrix * vec4(position, 1.); z = -m.z; gl_Position = projectionMatrix * m; }', head = `varying vec2 v; varying float z; ${Object.entries(uniforms).map(([k, u]) => `uniform ${u.value?.isTexture || u.value === null ? 'sampler2D' : u.value?.isColor ? 'vec3' : 'float'} ${k};`).join(' ')} vec3 pic(){ ${pic} }`
+  const geo = screenGeo(w, h, q), m = new T.Mesh(geo, new T.ShaderMaterial({ toneMapped: false, uniforms, vertexShader, fragmentShader: head + ' void main(){ gl_FragColor = vec4(pic(), 0.); }' }))
+  const hi = new T.Mesh(geo, new T.ShaderMaterial({ transparent: true, depthTest: false, depthWrite: false, toneMapped: false, uniforms: { ...uniforms, ...film }, vertexShader, fragmentShader: head + FOCUS + ` uniform sampler2D depth; uniform vec2 out, res;
+    void main(){ vec2 s = vec2(${w.toFixed(3)}, ${h.toFixed(3)}), p = abs(v - .5) * s - s * .5 + ${q.toFixed(3)}; float d = ${q.toFixed(3)} - length(max(p, 0.)) - min(max(p.x, p.y), 0.), a = clamp(d / fwidth(d), 0., 1.); float seen = 0.; for (int i = 0; i < 9; i++) { vec2 o = vec2(float(i - i / 3 * 3), float(i / 3)) - 1.; seen += 1. - smoothstep(.06, .14, z - viewZ(texture2D(depth, gl_FragCoord.xy / out + o * .75 / res).r)); } a *= seen / 9.; a *= 1. - smoothstep(.03, .10, coc(z)); if (a < .004) discard; vec3 c = clamp(pic(), 0., 1.); gl_FragColor = vec4(mix(c * 12.92, 1.055 * pow(max(c, .0031), vec3(.41667)) - .055, step(.0031308, c)), a); }`.replace(/\bout\b/g, 'out0') }))
+  hi.material.uniforms.out0 = film.out; hi.layers.set(2); hi.renderOrder = 5; hi.frustumCulled = false; m.add(hi); return m
+}
 export const at = (m, x, y, z = 0) => (m.position.set(x, y, z), m)
 export const shadow = (o, cast = true, get = true) => { o.traverse(m => { if (m.isMesh) { m.castShadow = cast; m.receiveShadow = get } }); return o }
 
@@ -65,10 +78,10 @@ export function mirrorFloor(post, name, { size = 60, tile = 14, color = '#fff', 
       uniform sampler2D reflTex; uniform float time, wetness, ripple; varying vec4 vR; varying vec3 vW;
       vec2 ring(vec2 p, float t){ vec2 c = floor(p), f = fract(p) - .5, h = fract(sin(vec2(dot(c, vec2(12.9, 78.2)), dot(c, vec2(39.3, 11.1)))) * 43758.5); f -= (h - .5) * .5; float a = fract(t + h.x * 7.), d = length(f); return normalize(f + 1e-4) * sin((d - a * .5) * 42.) * smoothstep(.09, 0., abs(d - a * .5)) * (1. - a); }`)
       .replace('#include <opaque_fragment>', water ? `
-        vec3 nw = normalize(vec3(texture2D(normalMap, vW.xz * .055 + time * vec2(.011, .007)).xy + texture2D(normalMap, vW.zx * .13 - time * vec2(.013, .017)).yx - 1., 1.4)); vec2 off = nw.xy * .09; vec2 q = vR.xy / vR.w; vec3 V = normalize(cameraPosition - vW); float f = .06 + .94 * pow(1. - max(V.y, 0.), 4.);
-        vec3 rc = texture2D(reflTex, q + off).rgb; outgoingLight = mix(diffuse * .35, rc, f) ; outgoingLight += rc * smoothstep(.10, .22, nw.y) * .22;
+        vec3 nw = normalize(vec3(texture2D(normalMap, vW.xz * .03 + time * vec2(.008, .005), 4.).xy + texture2D(normalMap, vW.zx * .06 - time * vec2(.009, .012), 4.).yx - 1., 1.4)); vec2 off = nw.xy * .10 * smoothstep(40., 6., length(cameraPosition - vW)); vec2 q = vR.xy / vR.w; vec3 V = normalize(cameraPosition - vW); float f = .06 + .94 * pow(1. - max(V.y, 0.), 4.);
+        vec3 rc = vec3(0.); for (int i = 0; i < 5; i++) rc += textureLod(reflTex, q + off + vec2(0., float(i) - 2.) * .004, 1.2).rgb * .2; outgoingLight = mix(diffuse * .35, rc, f) ; outgoingLight += rc * smoothstep(.02, .22, nw.y) * .16;
         #include <opaque_fragment>` : `
-        float rg = roughnessFactor; vec2 rp = ripple > 0. ? (ring(vW.xz * 1.3, time * .9) + ring(vW.xz * 2.1 + 5., time * 1.2)) * ripple : vec2(0.); vec2 off = normal.xy * .0 + (texture2D(normalMap, vNormalMapUv).xy - .5) * .16 + rp * .035; vec2 q = vR.xy / vR.w; float sp = rg * .02; vec3 rc = vec3(0.); for (int i = 0; i < 5; i++) { float a = float(i) * 1.2566 + 6.28 * fract(sin(dot(vW.xz, vec2(12.9, 78.2))) * 437.); rc += min(texture2D(reflTex, q + off + vec2(cos(a), sin(a) * 2.2) * sp).rgb, vec3(8.)); } rc *= .2;
+        float rg = roughnessFactor; vec2 rp = ripple > 0. ? (ring(vW.xz * 1.3, time * .9) + ring(vW.xz * 2.1 + 5., time * 1.2)) * ripple : vec2(0.); vec2 off = normal.xy * .0 + (texture2D(normalMap, vNormalMapUv, 3.).xy - .5) * .07 + rp * .02; vec2 q = vR.xy / vR.w; float sp = .003 + rg * .012, lod = 1. + rg * 3.2; vec3 rc = vec3(0.); for (int i = 0; i < 8; i++) { float a = float(i) * 2.39996, e = sqrt((float(i) + .5) / 8.); rc += min(textureLod(reflTex, q + off + vec2(cos(a), sin(a) * 2.4) * sp * e, lod).rgb, vec3(6.)); } rc *= .125;
         vec3 V = normalize(cameraPosition - vW); float f = .04 + .96 * pow(1. - max(V.y, 0.), 3.5), g = wetness * (1. - smoothstep(.12, .98, rg)); outgoingLight = outgoingLight * (1. - g * .5) + rc * mix(.12, 1., g) * mix(f, 1., .30 * g) * wetness;
         #include <opaque_fragment>`) }, 'name', { value: water ? 'water' : 'wet' })
   const m = pbr(name, { color, tile, rough, patch, ...(water ? { albedo: false } : {}) }), f = new T.Mesh(new T.PlaneGeometry(size, size), m); f.rotation.x = -PI / 2; f.position.y = y; f.receiveShadow = true; f.userData = { u, y }; return f
@@ -78,9 +91,9 @@ export function mirrorFloor(post, name, { size = 60, tile = 14, color = '#fff', 
 const KIND = { dust: 0, rain: 1, snow: 2, ember: 3, chip: 4, spark: 5, smoke: 6 }
 export function particles(kind, n, { box = [16, 8, 12], color = '#fff', color2, size = 1, speed = 1, bright = 1 } = {}) {
   const g = new T.BufferGeometry(), a = new Float32Array(n * 3), b = new Float32Array(n * 3), r = seeded(n + 17); for (let i = 0; i < n * 3; i++) { a[i] = r(); b[i] = r() } g.setAttribute('position', new T.BufferAttribute(a, 3)); g.setAttribute('seed', new T.BufferAttribute(b, 3))
-  const u = { time, box: { value: new T.Vector3(...box) }, c1: { value: new T.Color(color).multiplyScalar(bright) }, c2: { value: new T.Color(color2 || color).multiplyScalar(bright) }, size: { value: size }, speed: { value: speed }, px: { value: 600 }, burst: { value: 0 }, alpha: { value: 1 } }
-  const m = new T.ShaderMaterial({ uniforms: u, defines: { KIND: KIND[kind] }, transparent: true, depthWrite: false, blending: kind === 'chip' || kind === 'snow' || kind === 'smoke' ? 1 : T.AdditiveBlending, toneMapped: false,
-    vertexShader: `uniform float time, size, speed, px, burst; uniform vec3 box; attribute vec3 seed; varying vec3 s; varying float fade; varying float life;
+  const u = { time, box: { value: new T.Vector3(...box) }, c1: { value: new T.Color(color).multiplyScalar(bright) }, c2: { value: new T.Color(color2 || color).multiplyScalar(bright) }, size: { value: size }, speed: { value: speed },  burst: { value: 0 }, alpha: { value: 1 } }
+  const m = new T.ShaderMaterial({ uniforms: { ...u, ...film }, defines: { KIND: KIND[kind] }, transparent: true, depthTest: false, depthWrite: false, blending: kind === 'chip' || kind === 'snow' || kind === 'smoke' ? 1 : T.AdditiveBlending, toneMapped: false,
+    vertexShader: FOCUS + `uniform vec2 res; varying float z, soft; uniform float time, size, speed, burst; uniform vec3 box; attribute vec3 seed; varying vec3 s; varying float fade; varying float life;
       void main(){ s = seed; vec3 p = position; float t = time * speed; fade = 1.; life = 1.;
       #if KIND == 1
         p.y = fract(p.y - t * (1.6 + seed.x * .5)); p.x = fract(p.x + p.y * .05);
@@ -97,28 +110,33 @@ export function particles(kind, n, { box = [16, 8, 12], color = '#fff', color2, 
       #if KIND == 5
         life = clamp(burst * (.8 + seed.x * .5), 0., 1.); vec3 d = normalize(seed - .5) * (1. + position.x * 2.2); p = d * (1. - pow(1. - life, 3.)) * box.x * .28; p.y -= life * life * box.y * .3; fade = (1. - life) * step(.001, life);
       #endif
-        vec4 mv = modelViewMatrix * vec4(p, 1.); gl_Position = projectionMatrix * mv; float q = size * (.35 + seed.y * seed.y) * px / max(.4, -mv.z);
+        vec4 mv = modelViewMatrix * vec4(p, 1.); gl_Position = projectionMatrix * mv; z = -mv.z; float q = size * (.35 + seed.y * seed.y) * res.y * .8 / max(.4, z), wide = min(coc(z) * res.y * .012, res.y * .012);
       #if KIND == 1
         q *= 9.;
       #elif KIND == 6
         q *= 1. + life * 2.;
       #endif
-        gl_PointSize = min(q, 420.); fade *= smoothstep(.3, 1.6, -mv.z); }`,
-    fragmentShader: `uniform vec3 c1, c2; uniform float time, alpha; varying vec3 s; varying float fade, life; void main(){ vec2 p = gl_PointCoord - .5; float a;
+        #if KIND == 6 || KIND == 1
+        gl_PointSize = min(q, 420.); soft = 0.;
+      #else
+        float g = max(q, res.y * .0022) + wide * 1.6; fade *= max(.10, min(1., (q * q) / (g * g))); gl_PointSize = min(g, 200.); soft = clamp(wide * 1.6 / g, 0., 1.);
+      #endif
+        fade *= smoothstep(.3, 1.6, z); }`,
+    fragmentShader: FOCUS + `uniform sampler2D depth; uniform vec2 res; varying float z, soft; uniform vec3 c1, c2; uniform float time, alpha; varying vec3 s; varying float fade, life; void main(){ vec2 p = gl_PointCoord - .5; float a;
       #if KIND == 1
         a = smoothstep(.022, 0., abs(p.x - p.y * .06)) * smoothstep(.5, .1, abs(p.y)) * .5;
       #elif KIND == 4
-        float r = time * (s.x - .5) * 3. + s.y * 6.28; vec2 q = mat2(cos(r), -sin(r), sin(r), cos(r)) * p; q.x /= max(.15, abs(cos(time * (.6 + s.z) + s.x * 9.))); a = step(max(abs(q.x) * .866 + q.y * .5, -q.y), .2); if (a < .5) discard;
+        float r = time * (s.x - .5) * 3. + s.y * 6.28; vec2 q = mat2(cos(r), -sin(r), sin(r), cos(r)) * p; q.x /= max(.15, abs(cos(time * (.6 + s.z) + s.x * 9.))); float e = max(abs(q.x) * .866 + q.y * .5, -q.y), k = fwidth(e) + soft * .16; a = smoothstep(.2 + k, .2 - k * .5, e);
       #elif KIND == 6
         a = smoothstep(.5, 0., length(p)) * .13;
       #else
-        a = smoothstep(.5, .05, length(p)); a *= a;
+        a = smoothstep(.5, mix(.12, .30, soft), length(p));
       #endif
       #if KIND == 0 || KIND == 3
         a *= .55 + .45 * sin(time * (1. + s.x * 3.) + s.y * 40.);
       #endif
-        gl_FragColor = vec4(mix(c1, c2, step(.5, s.z)), a * fade * alpha); }` })
-  const p = new T.Points(g, m); p.frustumCulled = false; p.userData.u = u; return p
+        a *= smoothstep(-.02, .12, viewZ(texture2D(depth, gl_FragCoord.xy / res).r) - z); gl_FragColor = vec4(mix(c1, c2, step(.5, s.z)), a * fade * alpha); }` })
+  const p = new T.Points(g, m); p.frustumCulled = false; p.layers.set(1); p.userData.u = u; return p
 }
 
 // Soft visible cone under a lamp, for the many small lights that have no shadow map
@@ -143,5 +161,5 @@ export function foliage(n, place, { size = 1, tint = '#fff', wind = 1 } = {}) {
   g.setAttribute('cell', new T.InstancedBufferAttribute(cell, 2)); o.frustumCulled = false; o.receiveShadow = true; return o
 }
 
-export const spot = (color, power, from, to, angle = .5, pen = .5, shadowSize = 1024) => { const l = new T.SpotLight(color, power, 0, angle, pen, 1.2); l.position.set(...from); l.target.position.set(...to); if (shadowSize) { l.castShadow = true; l.shadow.mapSize.setScalar(shadowSize); l.shadow.radius = 3; l.shadow.blurSamples = 8; l.shadow.bias = -.0004; l.shadow.normalBias = .02; l.shadow.camera.near = 2; l.shadow.camera.far = 34 } return l }
+export const spot = (color, power, from, to, angle = .5, pen = .5, shadowSize = 2048) => { const l = new T.SpotLight(color, power, 0, angle, pen, 1.2); l.position.set(...from); l.target.position.set(...to); if (shadowSize) { l.castShadow = true; l.shadow.mapSize.setScalar(shadowSize); l.shadow.radius = 5; l.shadow.blurSamples = 16; l.shadow.bias = -.0004; l.shadow.normalBias = .02; l.shadow.camera.near = 2; l.shadow.camera.far = 34 } return l }
 export const C = c => new T.Color(c)

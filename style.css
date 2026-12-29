@@ -21,6 +21,7 @@ p{text-wrap:pretty}
 
 .bar{position:fixed;inset:0 0 auto;z-index:8;display:flex;justify-content:space-between;align-items:center;padding:14px var(--edge);color:#fff;transition:color .3s;pointer-events:none}
 [data-tone=light] .bar{color:var(--ink)}
+.bar::before{content:"";position:absolute;inset:0;z-index:-1;background:#111;opacity:0;transition:opacity .25s}[data-tone=light] .bar::before{background:var(--paper)}.bar.solid::before{opacity:.96}
 .bar a{pointer-events:auto;text-decoration:none;font-weight:700;padding:12px 0;display:inline-block}
 .bar nav{display:flex;gap:clamp(14px,2.4vw,34px);transition:transform .45s cubic-bezier(.3,.8,.3,1),opacity .3s}
 .bar.up nav{transform:translateY(-70px);opacity:0;pointer-events:none}.bar.up:focus-within nav{transform:none;opacity:1}
