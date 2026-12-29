@@ -6,17 +6,17 @@ A portfolio you fly through. My name stands in water at sunset, a parking kiosk 
 
 ## Update it
 
-There is no build step. Edit a file on GitHub, commit, and the page updates in a minute or two. Browsers can hold an old copy for about ten minutes. If you change `style.css` or anything in `js`, also raise every `?v=4` in `index.html` to the next number, so visitors get the new files together.
+There is no build step. Edit a file on GitHub, commit, and the page updates in a minute or two. Browsers can hold an old copy for about ten minutes. If you change `style.css` or anything in `js`, also raise every `?v=5` in `index.html` to the next number, so visitors get the new files together.
 
 | To change | Edit |
 | --- | --- |
-| Products, games, songs, career, earlier work, profile links | `content.js` |
+| Products, games, songs, career, skills, earlier work, profile links | `content.js` |
 | Headings, kiosk text, email | `index.html` |
 | Colours and type of the page | `style.css` |
 | Product and game stills | `assets/img/` |
 | Game recordings (short, silent, 576 x 480) | `assets/clips/` |
 | Song covers, named by video id | `assets/songs/` |
-| Earlier work pictures | `assets/early/` |
+| Earlier work: covers, and one folder of numbered pictures per project | `assets/early/` |
 | A 3D scene | `js/sets/` |
 
 Keep six products and six worlds: the wheel has six cards and the cube has six sides. The other lists can be any length. To add a Naukri link, fill in the empty address at the end of `content.js`.
@@ -46,7 +46,7 @@ python3 -m http.server 8000
 
 ## Client work
 
-Icon Parking Systems and ParkEngage appear as text only. The kiosk, car and street are original models made for this page.
+ParkEngage appears as text only. The valet kiosk screens made for Icon Parking are shown with its logo removed. The kiosk, car and street are original models made for this page.
 
 ## Made with
 

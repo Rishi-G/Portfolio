@@ -14,7 +14,7 @@
 <meta name="theme-color" content="#1a1410">
 <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/anybody-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=4">
+<link rel="stylesheet" href="style.css?v=5">
 <script>document.documentElement.classList.add(matchMedia('(prefers-reduced-motion: reduce)').matches ? 'calm' : 'live')</script>
 </head>
 <body>
@@ -78,19 +78,15 @@
   <section class="sheet" id="career" data-tone="light">
     <h2>Sixteen years, from Flash to React&nbsp;19</h2>
     <ol id="roles"></ol>
-    <div class="kit">
-      <div><h3>Design</h3><p>Figma, Sketch, Adobe XD, Illustrator, Photoshop, After Effects</p></div>
-      <div><h3>Front end</h3><p>React, Angular, Tailwind CSS, DaisyUI, SCSS, JavaScript, Node.js</p></div>
-      <div><h3>Research</h3><p>Usability tests, A/B tests, Hotjar, UXCam, Google Analytics</p></div>
-      <div><h3>Film</h3><p>Final Cut Pro, Logic Pro, motion graphics, video editing</p></div>
-    </div>
-    <p class="edu">BA Fine Arts, CSJM University, Kanpur. Master Diploma in 2D and 3D Animation and VFX, Animation Academy, Kanpur.</p>
+    <h2 class="also">What I work with</h2>
+    <div class="kit" id="skills"></div>
+    <dl id="studies"></dl>
   </section>
 
   <section class="sheet night" id="archive" data-tone="dark">
     <div class="petal">
       <svg viewBox="-1.76 -2.03 3.52 4.06" role="img" aria-label="An orange gerbera, photographed by Rishi, seen through the triangles of his mark"><defs><clipPath id="tri"></clipPath></defs><image href="assets/img/gerbera.webp" x="-3.05" y="-2.04" width="6.12" height="4.08" preserveAspectRatio="xMidYMid slice" clip-path="url(#tri)"/></svg>
-      <div><h2>Earlier work</h2><p>Apps, sites, films and photographs from before the parking years and alongside them. Tap one to see it large.</p></div>
+      <div><h2>Earlier work</h2><p>Apps, sites, films and photographs from before the parking years and alongside them. Open one to see every screen.</p></div>
     </div>
     <ul id="early"></ul>
   </section>
@@ -105,11 +101,11 @@
     </div>
   </section>
 </main>
-<dialog id="view" aria-label="Earlier work"><img alt=""><p><span></span> <a class="go" hidden>Watch the film</a></p><button type="button" data-go="-1">Previous</button><button type="button" data-go="1">Next</button><button type="button" data-go="0">Close</button></dialog>
-<script src="vendor/gsap.min.js?v=4"></script>
-<script src="vendor/ScrollTrigger.min.js?v=4"></script>
-<script src="vendor/SplitText.min.js?v=4"></script>
-<script type="importmap">{"imports": {"./content.js": "./content.js?v=4", "./js/draw.js": "./js/draw.js?v=4", "./js/kit.js": "./js/kit.js?v=4", "./js/mark.js": "./js/mark.js?v=4", "./js/post.js": "./js/post.js?v=4", "./js/sets/cube.js": "./js/sets/cube.js?v=4", "./js/sets/gate.js": "./js/sets/gate.js?v=4", "./js/sets/layers.js": "./js/sets/layers.js?v=4", "./js/sets/music.js": "./js/sets/music.js?v=4", "./js/sets/shore.js": "./js/sets/shore.js?v=4", "./js/sets/wheel.js": "./js/sets/wheel.js?v=4", "./js/sets/worlds.js": "./js/sets/worlds.js?v=4", "./js/stage.js": "./js/stage.js?v=4", "./vendor/three.min.js": "./vendor/three.min.js?v=4"}}</script>
-<script type="module" src="js/main.js?v=4"></script>
+<dialog id="view" aria-labelledby="view-name"><header><h3 id="view-name"></h3><p></p><button type="button" data-go="close">Close</button></header><div class="strip" tabindex="0" aria-label="Pictures, scroll sideways"></div><footer><span class="nav"><button type="button" data-go="-1">Previous</button><button type="button" data-go="1">Next</button></span><b aria-live="polite"></b><a class="go" hidden>Watch the film</a><button type="button" data-go="project"></button></footer></dialog>
+<script src="vendor/gsap.min.js?v=5"></script>
+<script src="vendor/ScrollTrigger.min.js?v=5"></script>
+<script src="vendor/SplitText.min.js?v=5"></script>
+<script type="importmap">{"imports": {"./content.js": "./content.js?v=5", "./js/draw.js": "./js/draw.js?v=5", "./js/kit.js": "./js/kit.js?v=5", "./js/mark.js": "./js/mark.js?v=5", "./js/post.js": "./js/post.js?v=5", "./js/sets/cube.js": "./js/sets/cube.js?v=5", "./js/sets/gate.js": "./js/sets/gate.js?v=5", "./js/sets/layers.js": "./js/sets/layers.js?v=5", "./js/sets/music.js": "./js/sets/music.js?v=5", "./js/sets/shore.js": "./js/sets/shore.js?v=5", "./js/sets/wheel.js": "./js/sets/wheel.js?v=5", "./js/sets/worlds.js": "./js/sets/worlds.js?v=5", "./js/stage.js": "./js/stage.js?v=5", "./vendor/three.min.js": "./vendor/three.min.js?v=5"}}</script>
+<script type="module" src="js/main.js?v=5"></script>
 </body>
 </html>

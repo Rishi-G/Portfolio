@@ -65,26 +65,42 @@ export const songs = [
   { id: '8dNOC6qEZB8', name: 'Man Bole O Shambhu', kind: 'Shivratri mix' },
 ]
 
-// Earlier work, shown as pictures. Files are in assets/early. Add `film` to link one to its video.
+// The four skill panels. `proof` is the line at the foot of a panel; `big` is an optional figure in front of it.
+export const skills = [
+  { name: 'Design', tools: ['Figma', 'Sketch', 'Adobe XD', 'Illustrator', 'Photoshop', 'After Effects'], proof: 'One design system behind every ParkEngage app and device.' },
+  { name: 'Front end', tools: ['React', 'Angular', 'Tailwind CSS', 'DaisyUI', 'SCSS', 'JavaScript', 'Node.js'], proof: 'Now leading the ParkEngage rebuild on React 19.' },
+  { name: 'Research', tools: ['Usability tests', 'A/B tests', 'Hotjar', 'UXCam', 'Google Analytics'], big: '+300%', proof: 'clicks on the buy button, after the TechSaga purchase flow was redesigned.' },
+  { name: 'Film', tools: ['Final Cut Pro', 'Logic Pro', 'Motion graphics', 'Video editing'], big: '300+', proof: 'videos on my own YouTube channel.' },
+]
+export const studies = [
+  ['BA Fine Arts', 'CSJM University, Kanpur'],
+  ['Master Diploma in 2D and 3D Animation and VFX', 'Animation Academy, Kanpur'],
+]
+
+// Earlier work. The cover is assets/early/<img>.webp. `shots` is how many pictures are in the folder assets/early/<img>,
+// named 01.webp, 02.webp and so on. `film` links to a YouTube video. `big` makes the card four times the size.
 export const early = [
-  { img: 'chotu', name: 'Chotu Khana La', kind: 'Food search site' },
-  { img: 'flower', name: 'Gerbera', kind: 'Photograph' },
-  { img: 'news', name: 'News app', kind: 'App screens' },
+  { img: 'kiosk', name: 'Valet kiosk app', kind: 'Garage desk screens for Icon Parking', shots: 8, big: true },
+  { img: 'chotu', name: 'Chotu Khana La', kind: 'Food search and ordering', shots: 5 },
+  { img: 'coupon', name: 'Parking coupon app', kind: 'Mobile app', shots: 8 },
+  { img: 'cardxchanger', name: 'CardXchanger', kind: 'App and landing page', shots: 5 },
+  { img: 'news', name: 'News app', kind: 'Mobile app', shots: 11 },
+  { img: 'beaver', name: 'Beaver News', kind: 'iOS and Android app, mascot', shots: 13 },
+  { img: 'spacebox', name: 'SpaceBox', kind: 'Storage booking app', shots: 11, big: true },
+  { img: 'dictionary', name: 'Dictionary and mirror', kind: 'App interfaces', shots: 9 },
+  { img: 'traveloore', name: 'Traveloore', kind: 'Travel network', film: 'PFpT_7XAeq0' },
   { img: 'callerpay', name: 'CallerPay', kind: 'Logo animation and product films', film: '7ek-RuUcZFs' },
-  { img: 'cardxchanger', name: 'CardXchanger', kind: 'App and landing page' },
-  { img: 'traveloore', name: 'Traveloore', kind: 'Travel network' },
-  { img: 'spacebox', name: 'SpaceBox', kind: 'Storage booking app' },
-  { img: 'portraits', name: 'Portraits', kind: 'Photography' },
   { img: 'sroi', name: 'Stock ROI', kind: 'Product film', film: '5GZQLeiVwc4' },
-  { img: 'elite', name: 'Elite Weddings', kind: 'Event site' },
-  { img: 'beaver', name: 'Beaver News', kind: 'Mascot and identity' },
-  { img: 'dictionary', name: 'Dictionary and mirror', kind: 'App interfaces' },
-  { img: 'astha', name: 'Astha City', kind: 'Township campaign' },
+  { img: 'child', name: 'Child photography', kind: 'Portraits outdoors and at home', shots: 11, big: true },
+  { img: 'flower', name: 'Flowers', kind: 'Photography', shots: 5 },
+  { img: 'portraits', name: 'Portraits', kind: 'Photography', shots: 5 },
+  { img: 'brochure', name: 'Brochures and posters', kind: 'Print', shots: 9 },
+  { img: 'elite', name: 'Elite Weddings', kind: 'Event site', shots: 2 },
+  { img: 'astha', name: 'Astha City', kind: 'Township billboards', shots: 2 },
+  { img: 'techsaga', name: 'TechSaga', kind: 'Promotional design', shots: 2 },
   { img: 'share', name: 'Share Bhaiya', kind: 'Promo film', film: 'sdxUbMJJZTY' },
   { img: 'tie', name: 'Sports conference', kind: 'Event design' },
-  { img: 'techsaga', name: 'TechSaga', kind: 'Company site' },
-  { img: 'iframe', name: 'Image Flair', kind: 'Logo animation and films' },
-  { img: 'brochure', name: 'College brochure', kind: 'Print' },
+  { img: 'iframe', name: 'Image Flair', kind: 'Logo animation and films', film: 'tpF-N2CTp3o' },
 ]
 
 // Profiles in the last scene. Leave an address empty to hide it.
